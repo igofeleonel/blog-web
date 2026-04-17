@@ -35,5 +35,3 @@ O blog apresenta uma interface moderna e responsiva onde o usuário pode:
 - Desenvolvido pela Anthropic
 - Foco em segurança e respostas naturais
 - Muito utilizado para escrita e análise de informações
-
----
