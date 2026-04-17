@@ -1,16 +1,16 @@
 # 🤖📰 Blog de Inteligência Artificial (ChatGPT & Claude)
 
-Este projeto é um **blog web** desenvolvido com o objetivo de compartilhar conteúdos, curiosidades e informações sobre Inteligências Artificiais como **ChatGPT** e **Claude**.
+Este projeto é um **blog web** desenvolvido com o objetivo de compartilhar conteúdos, curiosidades de como criar um blog em HTML, CSS e JavaScript utillizando essas ferramentas de Inteligência Artificial como:  **ChatGPT** e **Claude**.
 
 ---
 
 ## 📌 Sobre o Projeto
 
-O blog apresenta uma interface moderna e responsiva onde o usuário pode:
+O blog apresenta uma interface moderna e responsiva onde o usuário pode observar:
 
-- Ler conteúdos sobre Inteligência Artificial
-- Conhecer ferramentas como ChatGPT e Claude
-- Explorar informações de forma simples e organizada
+- 🖥️ Visualizar e analisar um blog desenvolvido com HTML, CSS e JavaScript  
+- 🤖 Conhecer ferramentas de Inteligência Artificial como ChatGPT e Claude  
+- 📚 Explorar conteúdos de forma simples, organizada e intuitiva  
 
 ---
 
