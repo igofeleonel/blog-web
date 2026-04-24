@@ -969,17 +969,22 @@ strong {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px;
   transition:
     transform var(--transition),
     border-color var(--transition),
     box-shadow var(--transition),
     background var(--transition);
+  /* Garante que nada vaze */
+  overflow: hidden;
 }
 
 .stack-item__icon svg {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
+  /* Preserva proporção e não distorce */
+  display: block;
+  flex-shrink: 0;
   transition: transform var(--transition);
 }
 
@@ -1404,17 +1409,20 @@ strong {
    15. RESPONSIVIDADE — Tablet, Mobile e Hambúrguer
    ============================================================ */
 
-/* ─── Overlay escuro quando menu mobile está aberto ─── */
+/* ─── Overlay do menu mobile (cobre tela toda) ─── */
 .nav__overlay {
   display: none;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: rgba(0, 0, 0, 0.6);
   z-index: 998;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   opacity: 0;
-  transition: opacity var(--transition-slow);
+  transition: opacity 0.35s ease;
 }
 
 .nav__overlay.visible {
@@ -1430,51 +1438,55 @@ strong {
   /* ── Nav ── */
   .nav__hamburger {
     display: flex;
-    z-index: 1001; /* fica acima do menu */
+    z-index: 1002;
+    position: relative;
   }
 
   .nav__overlay {
     display: block;
   }
 
-  /* Menu lateral deslizante */
+  /*
+   * Menu lateral fixo — não se move com scroll.
+   * top/right/bottom: 0 + height 100vh garante cobertura total.
+   * iOS Safari: 100dvh como fallback moderno.
+   */
   .nav__links {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(280px, 85vw);
+    width: min(300px, 88vw);
+    height: 100vh;
+    height: 100dvh;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.5rem;
     background: var(--bg-secondary);
     border-left: 1px solid var(--border);
     transform: translateX(100%);
-    transition: transform var(--transition-slow);
-    z-index: 999;
-    padding: 5rem 2rem 2rem;
-    overflow-y: auto;
-  }
-
-  [data-theme="light"] .nav__links {
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1001;
+    padding: 0 1.5rem;
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   .nav__links.open {
     transform: translateX(0);
-    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    box-shadow: -24px 0 60px rgba(0, 0, 0, 0.5);
   }
 
   .nav__link {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 600;
-    padding: 0.9rem 1.5rem;
+    padding: 1rem 1.5rem;
     width: 100%;
     text-align: center;
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
+    transition: all var(--transition);
   }
 
   .nav__link:hover {
@@ -1494,13 +1506,11 @@ strong {
     align-items: center;
     margin: 0 auto;
   }
-
   .hero__bio {
     margin-left: auto;
     margin-right: auto;
     max-width: 500px;
   }
-
   .hero__cta {
     justify-content: center;
   }
@@ -1516,7 +1526,7 @@ strong {
     grid-template-columns: 1fr;
   }
 
-  /* ── Stack scroll — centraliza a seção ── */
+  /* ── Header seção Habilidades centralizado ── */
   .habilidades .section__header {
     text-align: center;
   }
@@ -1551,11 +1561,9 @@ strong {
     width: 185px;
     height: 185px;
   }
-
   .hero__name {
     font-size: clamp(1.9rem, 8vw, 2.8rem);
   }
-
   .hero__bio {
     font-size: 0.95rem;
   }
@@ -1584,7 +1592,7 @@ strong {
 
   /* ── Stack scroll ── */
   .stack-scroll-fade {
-    width: 60px;
+    width: 50px;
   }
   .stack-scroll-list {
     gap: 0.85rem;
@@ -1593,12 +1601,9 @@ strong {
   .stack-item__icon {
     width: 56px;
     height: 56px;
-    padding: 10px;
+    padding: 8px;
   }
-  .stack-item__icon svg {
-    width: 34px;
-    height: 34px;
-  }
+  /* SVG usa 100% herdado do pai, não precisa redefinir */
 
   /* ── Seção headers ── */
   .section__title {
@@ -1646,9 +1651,6 @@ strong {
   .hero__avatar-ring {
     width: 162px;
     height: 162px;
-  }
-  .sobre__stats {
-    grid-template-columns: 1fr 1fr;
   }
   .stat-card__number {
     font-size: 1.6rem;
